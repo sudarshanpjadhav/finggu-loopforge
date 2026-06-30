@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "finggu-loopforge"
+version = "1.0.0"
+description = "One prompt. AI writes, tests, fixes, improves and ships — all by itself."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Sudarshan Jadhav", email = "hello@finggu.com" }]
+keywords = [
+    "ai-agent", "loop-engineering", "autonomous-ai", "self-improving",
+    "llm", "code-generation", "agentic-ai", "finggu", "india",
+    "build-loop", "debug-loop", "ai-coding", "prompt-engineering",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "black", "ruff"]
+
+[project.urls]
+Homepage = "https://finggu.com"
+Repository = "https://github.com/sudarshanpjadhav/finggu-loopforge"
+Issues = "https://github.com/sudarshanpjadhav/finggu-loopforge/issues"
+
+[project.scripts]
+finggu-loopforge = "finggu_loopforge.cli:finggu_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["finggu_loopforge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
